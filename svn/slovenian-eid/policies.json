@@ -1,0 +1,15 @@
+{
+  "policies": {
+    "Certificates": {
+      "ImportEnterpriseRoots": true,
+      "Install": [
+        "/usr/share/pki/trust/anchors/si-trust-root.pem",
+        "/usr/share/pki/trust/anchors/sigen-ca-g2.pem",
+        "/usr/share/pki/trust/anchors/sigov-ca.pem"
+      ]
+    },
+    "SecurityDevices": {
+      "OpenSC": "/usr/lib64/opensc-pkcs11.so"
+    }
+  }
+}
