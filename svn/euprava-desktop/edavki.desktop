@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=eDavki
+Name[sl]=eDavki
+GenericName=Tax portal
+GenericName[sl]=Davčni portal
+Comment=Slovenian tax administration e-services
+Comment[sl]=Elektronske storitve Finančne uprave Republike Slovenije
+Exec=euprava-open https://edavki.durs.si/
+Icon=euprava
+Terminal=false
+Categories=Office;
+Keywords=tax;davki;FURS;
+StartupNotify=false

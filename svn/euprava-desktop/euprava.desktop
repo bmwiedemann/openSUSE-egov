@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=eUprava
+Name[sl]=eUprava
+GenericName=State administration portal
+GenericName[sl]=Portal državne uprave
+Comment=Slovenian e-government portal
+Comment[sl]=Portal e-uprava Republike Slovenije
+Exec=euprava-open https://e-uprava.gov.si/
+Icon=euprava
+Terminal=false
+Categories=Office;
+Keywords=e-government;uprava;Slovenija;portal;
+StartupNotify=false
