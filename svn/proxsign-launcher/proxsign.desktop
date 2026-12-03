@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=SETCCE proXSign
+Name[sl]=SETCCE proXSign
+GenericName=Qualified electronic signature
+GenericName[sl]=Kvalificirani elektronski podpis
+Comment=Sign documents with a Slovenian eID card
+Comment[sl]=Podpisovanje dokumentov s slovensko elektronsko osebno izkaznico
+Exec=proxsign
+Icon=application-certificate
+Terminal=true
+Categories=Office;
+Keywords=signature;podpis;eID;eOI;PKCS11;
+StartupNotify=false
