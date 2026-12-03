@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Verwaltungsportal Bund
+GenericName=Administration portal
+GenericName[de]=Verwaltungsportal
+Comment=Online services of the German public administration
+Comment[de]=Online-Verwaltungsleistungen von Bund, Ländern und Kommunen
+Exec=egov-de-open https://verwaltung.bund.de/
+Icon=egov-de
+Terminal=false
+Categories=Office;
+Keywords=Verwaltung;Behörde;OZG;portal;
+StartupNotify=false

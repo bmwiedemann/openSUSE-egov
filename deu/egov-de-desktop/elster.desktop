@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=ELSTER
+GenericName=Tax portal
+GenericName[de]=Steuerportal
+Comment=German tax administration online services
+Comment[de]=Elektronische Steuererklärung der Steuerverwaltung
+Exec=egov-de-open https://www.elster.de/
+Icon=egov-de
+Terminal=false
+Categories=Office;
+Keywords=tax;Steuer;Finanzamt;ELSTER;
+StartupNotify=false
