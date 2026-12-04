@@ -1,7 +1,6 @@
 {
   "policies": {
     "Certificates": {
-      "ImportEnterpriseRoots": true,
       "Install": [
         "/usr/share/pki/trust/anchors/si-trust-root.pem",
         "/usr/share/pki/trust/anchors/sigen-ca-g2.pem",
