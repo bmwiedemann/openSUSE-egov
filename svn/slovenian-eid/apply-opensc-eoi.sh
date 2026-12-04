@@ -24,19 +24,43 @@ CONF="${OPENSC_CONF:-/etc/opensc.conf}"
 FRAGMENT="$(dirname "$0")/opensc-eoi.conf"
 BEGIN_MARKER="# slovenian-eid:begin"
 END_MARKER="# slovenian-eid:end"
+# marker lines: only whitespace before the marker (the markers contain no
+# ERE metacharacters); the begin marker may be followed by the hash
+BEGIN_RE="^[[:space:]]*$BEGIN_MARKER([[:space:]]|\$)"
+END_RE="^[[:space:]]*$END_MARKER[[:space:]]*\$"
 
-remove_block() {
-    # write $CONF without the marked block to $1; fail (and leave $CONF
-    # alone) if the markers are unbalanced, e.g. an end marker was deleted
-    if ! awk -v begin="$BEGIN_MARKER" -v end="$END_MARKER" '
-        index($0, begin) { if (skip) exit 1; skip = 1; next }
-        index($0, end)   { if (!skip) exit 1; skip = 0; next }
-        !skip            { print }
-        END              { if (skip) exit 1 }
-    ' "$CONF" > "$1"; then
+check_markers() {
+    # read-only pass: refuse unbalanced or nested markers, e.g. after an
+    # end marker line was deleted
+    if ! awk -v begin="$BEGIN_RE" -v end="$END_RE" '
+        $0 ~ begin { if (skip) exit 1; skip = 1; next }
+        $0 ~ end   { if (!skip) exit 1; skip = 0; next }
+        END        { if (skip) exit 1 }
+    ' "$CONF"; then
         echo "$0: unbalanced slovenian-eid markers in $CONF; fix them manually" >&2
         exit 1
     fi
+}
+
+remove_block() {
+    # write $CONF without the marked block to $1 (markers are balanced)
+    awk -v begin="$BEGIN_RE" -v end="$END_RE" '
+        $0 ~ begin { skip = 1; next }
+        $0 ~ end   { skip = 0; next }
+        !skip      { print }
+    ' "$CONF" > "$1"
+}
+
+replace_conf() {
+    # atomically replace the configuration with $tmp, keeping owner, mode
+    # and SELinux context; a failed write never leaves a truncated file
+    chown --reference="$target" "$tmp" 2>/dev/null || :
+    chmod --reference="$target" "$tmp"
+    if command -v chcon >/dev/null 2>&1; then
+        chcon --reference="$target" "$tmp" 2>/dev/null || :
+    fi
+    mv -f "$tmp" "$target"
+    tmp=""
 }
 
 usage() {
@@ -46,11 +70,13 @@ usage() {
 
 [ $# -eq 1 ] || usage
 [ -f "$CONF" ] || exit 0
+# write through a symlinked configuration file, keeping the link
+target="$(readlink -f "$CONF")"
 
 tmp=""
 base=""
 trap 'rm -f "$tmp" "$base"' EXIT
-trap 'exit 1' INT TERM
+trap 'exit 1' HUP INT TERM
 
 case "$1" in
 enable)
@@ -59,19 +85,19 @@ enable)
         exit 1
     fi
     frag_id="$(sha256sum "$FRAGMENT" | cut -c1-12)"
-    if grep -qF "$BEGIN_MARKER $frag_id" "$CONF"; then
+    check_markers
+    if grep -Eq "^[[:space:]]*$BEGIN_MARKER $frag_id[[:space:]]*\$" "$CONF"; then
         exit 0
     fi
 
-    tmp="$(mktemp "${CONF}.XXXXXX")"
-    base="$(mktemp "${CONF}.XXXXXX")"
+    tmp="$(mktemp "${target}.XXXXXX")"
+    base="$(mktemp "${target}.XXXXXX")"
     # start from the file without an older block
     remove_block "$base"
 
     # Prefer an existing "framework pkcs15 {" line; otherwise open such a
     # block right after the first "app default {" line; otherwise append
-    # a complete "app default" block.  "cat >" is used instead of "mv" to
-    # preserve the original owner, mode and SELinux context.
+    # a complete "app default" block.
     has() { grep -Eq "$1" "$base"; }
     fw_line='^[[:space:]]*framework[[:space:]]+pkcs15[[:space:]]*\{[[:space:]]*$'
     fw_any='^[[:space:]]*framework[[:space:]]+pkcs15([^[:alnum:]_]|$)'
@@ -134,21 +160,22 @@ enable)
         }
     ' "$base" > "$tmp"
 
-    if ! grep -qF "$BEGIN_MARKER" "$tmp"; then
+    if ! grep -Eq "$BEGIN_RE" "$tmp"; then
         echo "$0: could not add the eOI configuration to $CONF" >&2
         exit 1
     fi
 
-    cat "$tmp" > "$CONF"
+    replace_conf
     ;;
 disable)
-    if ! grep -qF "$BEGIN_MARKER" "$CONF"; then
+    if ! grep -Eq "$BEGIN_RE" "$CONF"; then
         exit 0
     fi
+    check_markers
 
-    tmp="$(mktemp "${CONF}.XXXXXX")"
+    tmp="$(mktemp "${target}.XXXXXX")"
     remove_block "$tmp"
-    cat "$tmp" > "$CONF"
+    replace_conf
     ;;
 *)
     usage
