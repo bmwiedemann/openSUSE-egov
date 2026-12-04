@@ -17,7 +17,7 @@ EOF
 
 # Console keyboard and font
 cat > /etc/vconsole.conf <<'EOF'
-KEYMAP=de-latin1-nodeadkeys
+KEYMAP=de-nodeadkeys
 FONT=eurlatgr
 EOF
 
@@ -49,9 +49,9 @@ fi
 
 if [ -f /etc/sysconfig/keyboard ]; then
     if grep -q '^KEYTABLE=' /etc/sysconfig/keyboard; then
-        sed -i 's/^KEYTABLE=.*/KEYTABLE="de-latin1-nodeadkeys"/' /etc/sysconfig/keyboard
+        sed -i 's/^KEYTABLE=.*/KEYTABLE="de-nodeadkeys"/' /etc/sysconfig/keyboard
     else
-        printf 'KEYTABLE="de-latin1-nodeadkeys"\n' >> /etc/sysconfig/keyboard
+        printf 'KEYTABLE="de-nodeadkeys"\n' >> /etc/sysconfig/keyboard
     fi
 fi
 
