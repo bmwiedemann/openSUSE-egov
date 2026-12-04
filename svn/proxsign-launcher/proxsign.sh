@@ -36,6 +36,7 @@ Options:
 Environment:
   PROXSIGN_ACCEPT_LICENSE=1   Same as --accept-license.
   PROXSIGN_URL                Override the download URL (not recommended).
+  PROXSIGN_SHA256             Override the expected SHA-256 checksum.
 EOF
 }
 
@@ -50,9 +51,13 @@ accept=0
 if [ "${PROXSIGN_ACCEPT_LICENSE:-0}" = "1" ]; then
     accept=1
 fi
+# consume --accept-license, pass all other arguments on to proXSign
 for arg in "$@"; do
+    shift
     if [ "$arg" = "--accept-license" ]; then
         accept=1
+    else
+        set -- "$@" "$arg"
     fi
 done
 
@@ -101,11 +106,16 @@ EOF
     fi
     if ! printf '%s  %s\n' "$PROXSIGN_SHA256" "$tmp" | sha256sum -c - >/dev/null 2>&1; then
         rm -f "$tmp"
-        echo "Checksum verification failed; refusing to run the download." >&2
+        cat >&2 <<EOF
+Checksum verification failed; refusing to run the download.
+SETCCE may have published a new proXSign build at the same URL.  Update
+proxsign-launcher, or, after checking the new file yourself, run with
+PROXSIGN_SHA256=<checksum of the new AppImage>.
+EOF
         exit 1
     fi
     chmod 0755 "$tmp"
     mv "$tmp" "$APPIMAGE"
 fi
 
-exec "$APPIMAGE"
+exec "$APPIMAGE" "$@"
