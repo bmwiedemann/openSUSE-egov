@@ -26,12 +26,17 @@ BEGIN_MARKER="# slovenian-eid:begin"
 END_MARKER="# slovenian-eid:end"
 
 remove_block() {
-    # write $CONF without the marked block to $1
-    awk -v begin="$BEGIN_MARKER" -v end="$END_MARKER" '
-        index($0, begin) { skip = 1; next }
-        index($0, end)   { skip = 0; next }
+    # write $CONF without the marked block to $1; fail (and leave $CONF
+    # alone) if the markers are unbalanced, e.g. an end marker was deleted
+    if ! awk -v begin="$BEGIN_MARKER" -v end="$END_MARKER" '
+        index($0, begin) { if (skip) exit 1; skip = 1; next }
+        index($0, end)   { if (!skip) exit 1; skip = 0; next }
         !skip            { print }
-    ' "$CONF" > "$1"
+        END              { if (skip) exit 1 }
+    ' "$CONF" > "$1"; then
+        echo "$0: unbalanced slovenian-eid markers in $CONF; fix them manually" >&2
+        exit 1
+    fi
 }
 
 usage() {
@@ -41,6 +46,11 @@ usage() {
 
 [ $# -eq 1 ] || usage
 [ -f "$CONF" ] || exit 0
+
+tmp=""
+base=""
+trap 'rm -f "$tmp" "$base"' EXIT
+trap 'exit 1' INT TERM
 
 case "$1" in
 enable)
@@ -55,7 +65,6 @@ enable)
 
     tmp="$(mktemp "${CONF}.XXXXXX")"
     base="$(mktemp "${CONF}.XXXXXX")"
-    trap 'rm -f "$tmp" "$base"' EXIT
     # start from the file without an older block
     remove_block "$base"
 
@@ -138,7 +147,6 @@ disable)
     fi
 
     tmp="$(mktemp "${CONF}.XXXXXX")"
-    trap 'rm -f "$tmp"' EXIT
     remove_block "$tmp"
     cat "$tmp" > "$CONF"
     ;;
