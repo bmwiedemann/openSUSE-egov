@@ -17,7 +17,7 @@ EOF
 
 # Console keyboard and font
 cat > /etc/vconsole.conf <<'EOF'
-KEYMAP=slovene
+KEYMAP=si
 FONT=lat2-16
 EOF
 
@@ -48,9 +48,9 @@ fi
 
 if [ -f /etc/sysconfig/keyboard ]; then
     if grep -q '^KEYTABLE=' /etc/sysconfig/keyboard; then
-        sed -i 's/^KEYTABLE=.*/KEYTABLE="slovene"/' /etc/sysconfig/keyboard
+        sed -i 's/^KEYTABLE=.*/KEYTABLE="si"/' /etc/sysconfig/keyboard
     else
-        printf 'KEYTABLE="slovene"\n' >> /etc/sysconfig/keyboard
+        printf 'KEYTABLE="si"\n' >> /etc/sysconfig/keyboard
     fi
 fi
 
