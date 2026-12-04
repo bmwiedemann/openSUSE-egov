@@ -8,9 +8,10 @@
 
 set -eu
 
-PROXSIGN_VERSION="2.2.13.38"
+# version and checksum are filled in from proxsign-launcher.spec at build time
+PROXSIGN_VERSION="@VERSION@"
 PROXSIGN_URL="${PROXSIGN_URL:-https://public.setcce.si/proxsign/update/linux/SETCCE_proXSign-${PROXSIGN_VERSION}-x86_64.AppImage}"
-PROXSIGN_SHA256="${PROXSIGN_SHA256:-2317b45e312b722d880f8614c7fcebe297f55d38b73369fd13f2088760cf601f}"
+PROXSIGN_SHA256="${PROXSIGN_SHA256:-@SHA256@}"
 
 DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/proxsign"
 # versioned, so that an updated launcher downloads the new version
@@ -117,7 +118,7 @@ EOF
     fi
     chmod 0755 "$tmp"
     mv "$tmp" "$APPIMAGE"
-    # remove AppImages of other versions (and of launchers before 2.2.13.38)
+    # remove AppImages of other versions (and the unversioned file of older launchers)
     for old in "$DATA_DIR"/SETCCE_proXSign-*.AppImage; do
         if [ -f "$old" ] && [ "$old" != "$APPIMAGE" ]; then
             rm -f "$old"
