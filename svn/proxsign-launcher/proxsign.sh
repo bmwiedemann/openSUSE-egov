@@ -8,12 +8,13 @@
 
 set -eu
 
-PROXSIGN_URL="${PROXSIGN_URL:-https://public.setcce.si/proxsign/update/linux/SETCCE_proXSign-x86_64.AppImage}"
+PROXSIGN_VERSION="2.2.13.38"
+PROXSIGN_URL="${PROXSIGN_URL:-https://public.setcce.si/proxsign/update/linux/SETCCE_proXSign-${PROXSIGN_VERSION}-x86_64.AppImage}"
 PROXSIGN_SHA256="${PROXSIGN_SHA256:-2317b45e312b722d880f8614c7fcebe297f55d38b73369fd13f2088760cf601f}"
-PROXSIGN_VERSION="2.2.13"
 
 DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/proxsign"
-APPIMAGE="$DATA_DIR/SETCCE_proXSign-x86_64.AppImage"
+# versioned, so that an updated launcher downloads the new version
+APPIMAGE="$DATA_DIR/SETCCE_proXSign-${PROXSIGN_VERSION}-x86_64.AppImage"
 
 usage() {
     cat <<EOF
@@ -108,14 +109,20 @@ EOF
         rm -f "$tmp"
         cat >&2 <<EOF
 Checksum verification failed; refusing to run the download.
-SETCCE may have published a new proXSign build at the same URL.  Update
-proxsign-launcher, or, after checking the new file yourself, run with
-PROXSIGN_SHA256=<checksum of the new AppImage>.
+The file at the versioned URL is not the one this launcher was made
+for.  After checking the file yourself, you can run with
+PROXSIGN_SHA256=<checksum of the AppImage>.
 EOF
         exit 1
     fi
     chmod 0755 "$tmp"
     mv "$tmp" "$APPIMAGE"
+    # remove AppImages of other versions (and of launchers before 2.2.13.38)
+    for old in "$DATA_DIR"/SETCCE_proXSign-*.AppImage; do
+        if [ -f "$old" ] && [ "$old" != "$APPIMAGE" ]; then
+            rm -f "$old"
+        fi
+    done
 fi
 
 exec "$APPIMAGE" "$@"
