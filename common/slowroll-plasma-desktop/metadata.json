@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Slowroll national variants"
+            }
+        ],
+        "Category": "",
+        "Description": "Familiar desktop for Windows users: bottom taskbar with application names, start menu, Fluent theme",
+        "Id": "org.opensuse.slowroll.desktop",
+        "License": "MIT",
+        "Name": "Slowroll Classic",
+        "Name[de]": "Slowroll Klassisch",
+        "Name[sl]": "Slowroll klasično",
+        "Website": "https://build.opensuse.org/project/show/home:bmwiedemannai:Slowroll:common"
+    },
+    "X-Plasma-APIVersion": "2"
+}
