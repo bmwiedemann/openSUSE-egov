@@ -1,4 +1,4 @@
 # GTK theme for GTK applications in Plasma sessions only; GNOME and
 # other desktops keep their own defaults.
 [org.gnome.desktop.interface:KDE]
-gtk-theme='Fluent-Light'
+gtk-theme='Fluent-Dark'

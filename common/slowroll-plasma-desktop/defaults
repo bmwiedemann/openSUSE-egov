@@ -1,5 +1,5 @@
 [kdeglobals][General]
-ColorScheme=FluentLight
+ColorScheme=FluentDark
 
 [kdeglobals][Icons]
 Theme=Fluent
@@ -12,9 +12,9 @@ cursorTheme=Fluent-cursors
 
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
-theme=__aurorae__svg__Fluent-light
+theme=__aurorae__svg__Fluent
 ButtonsOnLeft=M
 ButtonsOnRight=IAX
 
 [plasmarc][Theme]
-name=Fluent-dark
+name=Fluent

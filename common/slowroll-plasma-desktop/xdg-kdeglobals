@@ -4,7 +4,7 @@
 # same values, but its defaults are not always applied, so the main ones
 # are repeated here (like openSUSE's /etc/xdg/kdeglobals does).
 [General]
-ColorScheme=FluentLight
+ColorScheme=FluentDark
 
 [Icons]
 Theme=Fluent
