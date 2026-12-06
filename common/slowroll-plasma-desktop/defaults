@@ -1,3 +1,6 @@
+# Look-and-feel defaults of Slowroll Classic.  The kdeglobals, kcminputrc,
+# kwinrc and plasmarc values are repeated in the xdg-* files (read through
+# XDG_CONFIG_DIRS); %install checks that both agree.
 [kdeglobals][General]
 ColorScheme=FluentDark
 
@@ -18,3 +21,9 @@ ButtonsOnRight=IAX
 
 [plasmarc][Theme]
 name=Fluent
+
+[Wallpaper]
+Image=openSUSEdefault
+
+[Desktop][org.kde.plasma.desktop]
+Containment=org.kde.plasma.folder
