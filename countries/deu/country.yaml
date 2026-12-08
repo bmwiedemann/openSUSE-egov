@@ -1,0 +1,150 @@
+# Slowroll-DEU: Germany.  Schema: see templates/README.md.
+code: deu
+# until the move to the egov subprojects
+project: home:bmwiedemannai:Slowroll-DEU
+
+country:
+  en: Germany
+  adjective: German
+  native: Deutschland
+project_title: Slowroll-DEU — Deutsche Ausgabe von Slowroll
+
+locale: de_DE
+lang: de
+keymap: de-nodeadkeys
+console_font: eurlatgr
+xkb:
+  layout: de
+  variant: nodeadkeys
+timezone: Europe/Berlin
+flag: de
+
+firefox_translations: common
+thunderbird_translations: common
+
+description: >-
+  German public administration desktops and servers: German defaults, eID
+  (Personalausweis) and signature card support, e-government launchers and
+  e-invoicing (XRechnung/ZUGFeRD) tools.
+agama:
+  description: >-
+    A variant of openSUSE Slowroll tailored for German public
+    administration desktops and servers, with German defaults, eID
+    (Personalausweis) and signature card support, e-government launchers and
+    e-invoicing tools.
+  translation: >-
+    Eine Variante von openSUSE Slowroll für Arbeitsplätze und Server der
+    deutschen öffentlichen Verwaltung: deutsche Voreinstellungen,
+    Unterstützung für den Personalausweis (eID) und Signaturkarten,
+    E-Government-Verknüpfungen und Werkzeuge für die E-Rechnung.
+  packages: [german-eid, egov-de-desktop]
+
+pattern:
+  short: German eID, e-government, e-invoicing, translations
+  description: |-
+    Pattern for the Slowroll-DEU desktop.  It pulls in the office, browser,
+    e-government, e-invoicing and smart card software that the variant is
+    built around, together with the German language packages.
+  desktop: |-
+    The Slowroll-DEU desktop: German language support, LibreOffice, Firefox
+    and Thunderbird, AusweisApp and signature card support, e-government
+    launchers, PDF signing (pyHanko), Factur-X/ZUGFeRD invoice tools and the
+    KoSIT XRechnung validator.
+  recommends:
+    - german-eid
+    - egov-de-desktop
+    - AusweisApp
+    - pcsc-cyberjack
+    - python3-pyhanko-cli
+    - python3-factur-x
+    - xrechnung-validator-configuration
+
+dvd: true
+images_disabled: false
+boot:
+  comment: same wording as the gfxboot German translation
+  grub:
+    - ["\"Please press 't' to show the boot menu on this console\"", "\"Bitte 't' drücken, um das Bootmenü auf dieser Konsole anzuzeigen\""]
+    - ["\"Boot from Hard Disk\"", "\"Von Festplatte booten\""]
+    - ["'More \\.\\.\\.'", "'Weitere ...'"]
+    - ["'Rescue System'", "'Rettungssystem'"]
+    - ["'Boot Linux System'", "'Linux-System booten'"]
+    - ["'Check Installation Media'", "'Installationsmedien überprüfen'"]
+    - ["'Memory Test'", "'Speichertest'"]
+    - ["'Loading kernel \\.\\.\\.'", "'Lade Kernel ...'"]
+    - ["'Loading initial ramdisk \\.\\.\\.'", "'Lade initiale Ramdisk ...'"]
+dvd_packages:
+  - angus-activation
+  - apache-commons-io
+  - apache-commons-lang3
+  - AusweisApp
+  - dom4j
+  - egov-de-desktop
+  - fluent-cursor-theme
+  - fluent-gtk-theme
+  - fluent-icon-theme
+  - fluent-kde
+  - german-eid
+  - httpcomponents-client5
+  - httpcomponents-core5
+  - icu4j
+  - jakarta-activation
+  - jansi
+  - jaxb-api
+  - jaxb-core
+  - jaxb-istack-commons-runtime
+  - jaxb-runtime
+  - jaxb-txw2
+  - jaxen
+  - jdom
+  - jdom2
+  - jline
+  - kosit-validator
+  - libllhttp9_4
+  - libotr5
+  - libQt6StateMachine6
+  - libQt6WebSockets6
+  - MozillaThunderbird
+  - MozillaThunderbird-translations-common
+  - patterns-slowroll-deu-slowroll_deu
+  - pcsc-ccid
+  - pcsc-tools
+  - perl-Cairo
+  - perl-Cairo-GObject
+  - perl-ExtUtils-Depends
+  - perl-ExtUtils-PkgConfig
+  - perl-Glib
+  - perl-Glib-Object-Introspection
+  - perl-Gtk3
+  - perl-pcsc
+  - picocli
+  - python313-asn1crypto
+  - python313-factur-x
+  - python313-iso4217
+  - python313-oscrypto
+  - python313-platformdirs
+  - python313-pyHanko
+  - python313-pyhanko-certvalidator
+  - python313-pyhanko-cli
+  - python313-python-stdnum
+  - python313-tzlocal
+  - python313-uritools
+  - saxon12
+  - saxon12-scripts
+  - sequoia-octopus-librnp
+  - slf4j
+  - slowroll-deu-build-key
+  - slowroll-deu-defaults
+  - slowroll-plasma-desktop
+  - xalan-j2
+  - xerces-j2
+  - xml-commons-apis
+  - xml-commons-resolver
+  - xmlresolver
+  - xmlresolverdata
+  - xom
+  - xrechnung-validator-configuration
+# appended to the project prjconf
+prjconf_extra: |
+  # jing accepts any Saxon-HE; keep the distro default for builds
+  Prefer: saxon10

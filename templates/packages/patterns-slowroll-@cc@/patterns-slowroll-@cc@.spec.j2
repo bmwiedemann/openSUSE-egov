@@ -1,0 +1,82 @@
+#
+# spec file for package patterns-slowroll-{{ cc }}
+#
+# Copyright (c) 2026 Bernhard M. Wiedemann
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
+
+Name:           patterns-slowroll-{{ cc }}
+Version:        0.1.0
+Release:        0
+Summary:        {{ variant }} desktop pattern
+License:        MIT
+Group:          Metapackages
+URL:            https://build.opensuse.org/project/show/{{ project }}
+BuildArch:      noarch
+BuildRequires:  patterns-rpm-macros
+
+%description
+{{ pattern.description }}
+
+This is an internal package used to create the pattern; installing it
+directly does not make sense.
+
+%package slowroll_{{ cc }}
+%pattern_desktopfunctions
+Summary:        {{ variant }} desktop
+Group:          Metapackages
+Provides:       pattern() = slowroll_{{ cc }}
+Provides:       pattern-icon() = pattern-office
+Provides:       pattern-order() = 1650
+Provides:       pattern-visible()
+Recommends:     MozillaFirefox
+Recommends:     MozillaFirefox-translations-{{ firefox_translations }}
+Recommends:     MozillaThunderbird
+{%- if thunderbird_translations %}
+Recommends:     MozillaThunderbird-translations-{{ thunderbird_translations }}
+{%- endif %}
+Recommends:     libreoffice
+Recommends:     libreoffice-calc
+Recommends:     libreoffice-impress
+Recommends:     libreoffice-l10n-{{ lang }}
+Recommends:     libreoffice-writer
+Recommends:     myspell-{{ locale }}
+Recommends:     yast2-trans-{{ lang }}
+Recommends:     desktop-translations
+{%- for p in pattern.recommends %}
+Recommends:     {{ p }}
+{%- endfor %}
+Recommends:     opensc
+Recommends:     pcsc-ccid
+Recommends:     pcsc-tools
+Recommends:     slowroll-{{ cc }}-defaults
+# Windows-like Plasma desktop ({{ common_project }}), only
+# where Plasma is installed
+Recommends:     (slowroll-plasma-desktop if plasma6-workspace)
+
+%description slowroll_{{ cc }}
+{{ pattern.desktop }}
+
+%prep
+:
+
+%build
+:
+
+%install
+mkdir -p %{buildroot}/%{_defaultdocdir}/patterns
+echo "This file marks the pattern slowroll_{{ cc }} to be installed." \
+    > %{buildroot}/%{_defaultdocdir}/patterns/slowroll_{{ cc }}.txt
+
+%files slowroll_{{ cc }}
+%dir %{_defaultdocdir}/patterns
+%{_defaultdocdir}/patterns/slowroll_{{ cc }}.txt
+
+%changelog

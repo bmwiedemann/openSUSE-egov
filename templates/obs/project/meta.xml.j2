@@ -1,0 +1,31 @@
+<project name="{{ project }}">
+  <title>{{ project_title }}</title>
+  <description>A variant of openSUSE Slowroll for {{ description }}</description>
+  <person userid="bmwiedemannai" role="maintainer"/>
+  <build>
+    <disable arch="i586"/>
+{%- if images_disabled %}
+    <disable repository="images"/>
+{%- endif %}
+  </build>
+  <publish>
+    <enable/>
+{%- if images_disabled %}
+    <disable repository="images"/>
+{%- endif %}
+  </publish>
+  <repository name="standard">
+    <path project="{{ common_project }}" repository="standard"/>
+    <path project="openSUSE:Slowroll:Build:iso" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+  <repository name="openSUSE_Slowroll">
+    <path project="{{ common_project }}" repository="openSUSE_Slowroll"/>
+    <path project="openSUSE:Slowroll" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+  <repository name="images">
+    <path project="{{ project }}" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+</project>

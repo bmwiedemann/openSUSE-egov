@@ -1,0 +1,116 @@
+#!/usr/bin/python3
+"""Render the templates for one or more countries.
+
+usage: tools/egov-gen [-o OUTDIR] CC...    (CC: svn, deu, ... or "all")
+
+For each country, countries/CC/country.yaml plus egov.yaml fill the files
+in templates/: "@cc@" in a path becomes the country code, files ending
+in .j2 are rendered with jinja2 (suffix dropped), others are copied.
+Output goes to OUTDIR/CC/ (default build/CC/), which is emptied first.
+"""
+import argparse
+import os
+import shutil
+import sys
+import textwrap
+
+import jinja2
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# keys a country.yaml may leave out
+DEFAULTS = {
+    'xkb': {'variant': ''},
+    'thunderbird_translations': '',
+    'images_disabled': False,
+    'dvd': False,
+    'prjconf_extra': '',
+}
+
+
+def wrap(text, width=72, indent='', first=''):
+    """Re-fill text; first/indent prefix the first/following lines."""
+    return textwrap.fill(' '.join(text.split()), width,
+                         initial_indent=first, subsequent_indent=indent,
+                         break_on_hyphens=False, break_long_words=False,
+                         fix_sentence_endings=True)
+
+
+def andlist(items):
+    items = list(items)
+    return ', '.join(items[:-1]) + ' and ' + items[-1] if len(items) > 1 else ''.join(items)
+
+
+def yamlquote(text):
+    return "'" + text.replace("'", "''") + "'"
+
+
+def merge(base, over):
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
+def obs_repo_url(project, repo='openSUSE_Slowroll'):
+    return ('https://download.opensuse.org/repositories/'
+            + project.replace(':', ':/') + '/' + repo + '/')
+
+
+def context(cc, glob):
+    with open(os.path.join(ROOT, 'countries', cc, 'country.yaml'), encoding='utf-8') as f:
+        c = merge(DEFAULTS, yaml.safe_load(f))
+    if c['code'] != cc:
+        sys.exit(f'countries/{cc}/country.yaml: code is {c["code"]}')
+    ctx = merge(glob, c)
+    CC = cc.upper()
+    ctx.update(cc=cc, CC=CC, variant='Slowroll-' + CC,
+               project=c.get('project') or glob['project'].format(CC=CC))
+    ctx.update(repo_url=obs_repo_url(ctx['project']),
+               common_repo_url=obs_repo_url(glob['common_project']))
+    return ctx
+
+
+def render(cc, glob, env, outdir):
+    ctx = context(cc, glob)
+    out = os.path.join(outdir, cc)
+    shutil.rmtree(out, ignore_errors=True)
+    tdir = os.path.join(ROOT, 'templates')
+    for dirpath, _, files in os.walk(tdir):
+        for name in sorted(files):
+            src = os.path.join(dirpath, name)
+            rel = os.path.relpath(src, tdir)
+            if rel == 'README.md':
+                continue
+            dst = os.path.join(out, rel.replace('@cc@', cc))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if name.endswith('.j2'):
+                text = env.get_template(rel).render(ctx)
+                with open(dst[:-3], 'w', encoding='utf-8') as f:
+                    f.write(text)
+            else:
+                shutil.copy2(src, dst)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('-o', '--outdir', default=os.path.join(ROOT, 'build'))
+    ap.add_argument('countries', nargs='+')
+    a = ap.parse_args()
+    with open(os.path.join(ROOT, 'egov.yaml'), encoding='utf-8') as f:
+        glob = yaml.safe_load(f)
+    env = jinja2.Environment(loader=jinja2.FileSystemLoader(os.path.join(ROOT, 'templates')),
+                             keep_trailing_newline=True, undefined=jinja2.StrictUndefined,
+                             autoescape=False)
+    env.filters.update(wrap=wrap, andlist=andlist, yamlquote=yamlquote)
+    ccs = a.countries
+    if ccs == ['all']:
+        ccs = sorted(os.listdir(os.path.join(ROOT, 'countries')))
+    for cc in ccs:
+        print(render(cc, glob, env, a.outdir))
+
+
+if __name__ == '__main__':
+    main()

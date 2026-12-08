@@ -1,0 +1,35 @@
+{{ country.adjective }} defaults for {{ variant }}
+{{ "=" * (country.adjective ~ " defaults for " ~ variant)|length }}
+
+slowroll-{{ cc }}-defaults applies the {{ country.adjective }} defaults on first installation:
+
+  /etc/locale.conf                       LANG={{ locale }}.UTF-8
+  /etc/vconsole.conf                    KEYMAP={{ keymap }}, FONT={{ console_font }}
+  /etc/X11/xorg.conf.d/00-keyboard.conf XkbLayout "{{ xkb.layout }}"{% if xkb.variant %}, XkbVariant "{{ xkb.variant }}"{% endif %}
+  /etc/localtime                        -> {{ timezone }}
+  /etc/sysconfig/language               RC_LANG="{{ locale }}.UTF-8"
+  /etc/sysconfig/keyboard               KEYTABLE="{{ keymap }}" (if present)
+
+The script runs only when the package is installed for the first time
+(rpm "$1" = 1), so later user changes are not overwritten by upgrades.
+
+Installer defaults
+------------------
+
+Agama reads the initial language, keyboard and timezone from the live
+system (LANG, localectl and timedatectl).  If slowroll-{{ cc }}-defaults is
+installed in the live installer image, the values above become the
+defaults shown in the Agama UI.  No Agama patching is required.
+
+{% filter wrap(74) %}The slowroll-{{ cc }}-defaults-agama subpackage adds the product definition /usr/share/agama/products.d/slowroll-{{ cc }}.yaml.  It is meant for the live image, not for installed systems.  The product adds the {{ variant }} OBS repository, installs {{ agama.packages|andlist }}, and offers the slowroll_{{ cc }} pattern.{% endfilter %}
+
+Reverting
+---------
+
+Change the values with localectl/timedatectl and, if desired, remove this
+package.  Removing the package does not revert the settings.
+
+  localectl set-locale LANG=en_US.UTF-8
+  localectl set-keymap us
+  localectl set-x11-keymap us
+  timedatectl set-timezone UTC

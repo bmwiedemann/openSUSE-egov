@@ -1,0 +1,27 @@
+--- branding-openSUSE.spec.orig
++++ branding-openSUSE.spec
+@@ -41,9 +41,12 @@
+ Patch1:         fix5120.patch
+ Patch2:         noTW.patch
+ Patch3:         Slowroll2.patch
++# {{ variant }}: {{ country.adjective }} flag next to the Slowroll logo on the wallpapers
++Source1:        add-flag.py
+ BuildRequires:  GraphicsMagick
+ BuildRequires:  distribution-logos-openSUSE-Tumbleweed
+ BuildRequires:  fdupes
++BuildRequires:  python3-base
+ BuildRequires:  fribidi
+ BuildRequires:  optipng
+ %if 0%{?suse_version} >= 1550
+@@ -163,6 +166,11 @@
+ 
+ %prep
+ %autosetup -p1 -n branding-%{theme_version}
++# {{ variant }}: {{ country.adjective }} flag badge at the bottom right of the Slowroll
++# spiral that Slowroll2.patch embeds at the top right of the wallpapers
++for f in raw-theme-drop/desktop-*.svg; do
++    python3 %{SOURCE1} --flag {{ flag }} --like slowrolllogogray "$f" 148 1082 18
++done
+ 
+ %build
+ %make_build

@@ -1,0 +1,53 @@
+--- installation-images-17.179.orig/data/boot/grub2-efi.file_list
++++ installation-images-17.179/data/boot/grub2-efi.file_list
+@@ -71,6 +71,11 @@
+ x grub2_head.po .
+ R s/product_name/<product_name>/ grub2_head.po
+ e msgfmt -o EFI/BOOT/locale/en.mo grub2_head.po
++# default boot language (env var 'lang', e.g. {{ locale }}); grub loads locale/$lang.mo
++if lang
++  e msgfmt -o EFI/BOOT/locale/<lang>.mo grub2_head.po
++  R s/^lang=en_US$/lang=<lang>/ EFI/BOOT/grub.cfg
++endif
+ r grub2_head.po
+ 
+ # remove 'upgrade' boot entry
+@@ -113,3 +118,{{ 7 + boot.grub|length }} @@
+     r /usr
+   endif
+ endif
++
++# {{ country.adjective }} boot menu entries ({{ boot.comment }})
++if lang eq '{{ locale }}'
+{%- for en, tr in boot.grub %}
++  R s/{{ en }}/{{ tr }}/ EFI/BOOT/grub.cfg
+{%- endfor %}
++endif
+--- installation-images-17.179.orig/data/boot/theme.file_list
++++ installation-images-17.179/data/boot/theme.file_list
+@@ -26,6 +26,12 @@
+   endif
+   R s/product_name/<product_name>/ loader/message
+ 
++  # default boot language (env var 'lang', e.g. {{ locale }}); gfxboot reads
++  # loader/lang and derives the keymap from it
++  if lang
++    e echo <lang> >loader/lang
++  endif
++
+ endif
+ 
+ 
+--- installation-images-17.179.orig/data/initrd/theme.file_list
++++ installation-images-17.179/data/initrd/theme.file_list
+@@ -40,6 +40,10 @@
+   e echo "Language:	<lang>" >>linuxrc.config
+ endif
+ 
++if keytable
++  e echo "Keytable:	<keytable>" >>linuxrc.config
++endif
++
+ if arch eq 'ppc' || arch eq 's390' || arch eq 's390x'
+   e echo "Linemode:	1" >>linuxrc.config
+ endif

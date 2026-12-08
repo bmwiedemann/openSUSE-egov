@@ -1,0 +1,51 @@
+--- installation-images.spec.orig
++++ installation-images.spec
+@@ -192,6 +192,9 @@
+ BuildRequires:  openSUSE-release
+ BuildRequires:  susepaste
+ BuildRequires:  distribution-logos-openSUSE-Slowroll
++# {{ variant }}: trust the project signing key in linuxrc and YaST;
++# /usr/lib/rpm/gnupg/keys of the build root goes into the initrd
++BuildRequires:  slowroll-{{ cc }}-build-key
+ %endif
+ 
+ %if "%theme" == "SMO" || "%theme" == "LeapMicro"
+@@ -459,6 +462,9 @@
+ BuildRequires:  samba
+ BuildRequires:  snapper
+ BuildRequires:  suse-module-tools
++# {{ variant }}: keep pam-config in /.build.binaries so mk_image can
++# resolve systemd's pam-config dependency.
++BuildRequires:  pam-config
+ BuildRequires:  systemd
+ BuildRequires:  systemd-presets-branding
+ BuildRequires:  sysvinit-tools
+@@ -697,6 +703,8 @@
+ Source:         installation-images-%{version}.tar.xz
+ Source1:        installation-images-rpmlintrc
+ Source2:        product_name
++# {{ variant }}: optional default boot language (env vars lang, keytable)
++Patch0:         slowroll-{{ cc }}-boot-language.patch
+ BuildRoot:      %{_tmppath}/%{name}-%{version}-build
+ %define _binary_payload w.ufdio
+ 
+@@ -776,6 +784,7 @@
+     exit 1
+ fi
+ %setup -n installation-images-%{version}
++%patch -P0 -p1
+ rm -f /usr/lib/build/checks/04-check-filelist
+ 
+ %build
+@@ -787,6 +796,11 @@
+ # build id (for linuxrc to start the correct instsys)
+ ### by BMWiedemann
+ export instsys_build_id=2026-12-01.ae7aef3b
++%if "%theme" == "Slowroll"
++# {{ variant }}: {{ country.adjective }} boot menu (gfxboot, grub) and linuxrc defaults
++export lang={{ locale }}
++export keytable={{ keymap }}
++%endif
+ %ifarch ppc64 ppc64le
+ # ppc64: optimize for minimal compressed initrd size
+ export instsys_no_compression=firmware,modules,squashfs

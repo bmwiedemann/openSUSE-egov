@@ -1,0 +1,22 @@
+# Settings shared by all countries, used by tools/egov-gen.
+
+# OBS project of a country, unless its country.yaml sets "project":
+# {CC} is the upper-case country code
+project: home:bmwiedemannai:Slowroll:egov:{CC}
+# shared packages of the Slowroll variants (Plasma desktop, themes)
+common_project: home:bmwiedemannai:Slowroll:common
+# the sources of our own files
+git_url: https://github.com/bmwiedemann/openSUSE-egov
+
+# OBS signs with the key of the nearest project that has one: all
+# subprojects of home:bmwiedemannai use this one
+signkey:
+  project: home:bmwiedemannai
+  file: gpg-pubkey-dd6395dc-6a65c590.asc
+  fingerprint: 8353 A4A9 3B3F ACC6 162A  034E 0C4C 2EC1 DD63 95DC
+  expires: 2028-10-03
+
+# commit of this repository that the packages fetch with obs_scm
+files:
+  revision: b00e50a62929df3fd4cf20cd878ffa02882d9636
+  date: "20261208"

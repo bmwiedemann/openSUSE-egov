@@ -1,0 +1,32 @@
+# {{ variant }} installer build configuration, based on
+# openSUSE:Slowroll:Build:iso.
+
+Prefer: -gettext-tools-mini
+Prefer: update-bootloader
+Prefer: openSUSE-release
+Prefer: distribution-logos-openSUSE-Slowroll
+
+BuildFlags: excludebuild:installation-images:openSUSE
+BuildFlags: excludebuild:installation-images:MicroOS
+BuildFlags: excludebuild:000product:openSUSE-cd-mini-x86_64
+
+%if "%_repository" == "standard"
+  Prefer: dummy-release
+  Prefer: distribution-logos-openSUSE-Slowroll
+  BuildFlags: logidlelimit:5400
+%endif
+
+%if "%_repository" == "images"
+  Type: kiwi
+  Repotype: staticlinks
+  Patterntype: none
+  Prefer: openSUSE-release-dvd
+  Prefer: distribution-logos-openSUSE-Slowroll
+  Support: release-compare
+  Prefer: openSUSE-release -dummy-release
+  BuildFlags: logidlelimit:15400
+%endif
+
+Substitute: kiwi python3-kiwi
+
+{{ prjconf_extra }}

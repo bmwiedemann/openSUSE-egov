@@ -1,0 +1,15 @@
+--- a/openSUSE-dvd5-dvd-x86_64.kiwi
++++ b/openSUSE-dvd5-dvd-x86_64.kiwi
+@@ -4505,6 +4505,{{ 6 + 4 + dvd_packages|length }} @@
+       <repopackage name="zypper-needs-restarting"/>
+       <repopackage name="openSUSE-release" addarch="x86_64"/>
+       <repopackage name="openSUSE-release-dvd" addarch="x86_64"/>
++      <!-- {{ variant }}: pattern slowroll_{{ cc }} with its Requires and
++           Recommends that are not otherwise on the DVD; taken from
++           the images path (this project's standard repository and its
++           path, incl. {{ common_project }}) -->{%- for p in dvd_packages %}
++      <repopackage name="{{ p }}"/>
+{%- endfor %}
+     </repopackages>
+   </instsource>
+ </image>

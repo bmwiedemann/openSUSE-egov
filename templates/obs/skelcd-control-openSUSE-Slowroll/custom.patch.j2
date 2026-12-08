@@ -1,0 +1,64 @@
+Index: skelcd-control-openSUSE-Slowroll-20260519/control/control.xml
+===================================================================
+--- skelcd-control-openSUSE-Slowroll-20260519.orig/control/control.xml
++++ skelcd-control-openSUSE-Slowroll-20260519/control/control.xml
+@@ -392,7 +392,6 @@
+           <default_patterns>kde x11 base enhanced_base x11_yast yast2_basis</default_patterns>
+         </software>
+         <order config:type="integer">100</order>
+-        <no_default config:type="boolean">true</no_default>
+       </system_role>
+ 
+       <system_role>
+Index: skelcd-control-openSUSE-Slowroll-20260519/control/Slowroll.xsl
+===================================================================
+--- skelcd-control-openSUSE-Slowroll-20260519.orig/control/Slowroll.xsl
++++ skelcd-control-openSUSE-Slowroll-20260519/control/Slowroll.xsl
+@@ -13,6 +13,48 @@
+         </xsl:copy>
+     </xsl:template>
+ 
++    <!-- Make KDE the default system role in Slowroll.  control.xml is
++         regenerated from the upstream control.xml below, so patching
++         control/control.xml alone has no effect. -->
++    <xsl:template match="y2:system_role[y2:id='kde']/y2:no_default"/>
++
+{% filter wrap(79, '+         ', '+    ') %}<!-- {{ variant }}: install the slowroll_{{ cc }} pattern ({{ pattern.short }}) with every desktop role -->{% endfilter %}
++    <xsl:template match="y2:system_role[y2:id='kde' or y2:id='gnome' or y2:id='xfce' or y2:id='generic_desktop']/y2:software/y2:default_patterns">
++        <xsl:copy>
++            <xsl:apply-templates select="@*"/>
++            <xsl:value-of select="normalize-space(.)"/>
++            <xsl:text> slowroll_{{ cc }}</xsl:text>
++        </xsl:copy>
++    </xsl:template>
++
++    <!-- {{ variant }}: add the project repository to the installed system,
++         so packages installed from the DVD get updates -->
++    <xsl:template match="y2:extra_urls">
++        <xsl:copy>
++            <xsl:apply-templates select="@*|node()"/>
++            <y2:extra_url>
++                <y2:baseurl>{{ repo_url }}</y2:baseurl>
++                <y2:alias>{{ variant }}</y2:alias>
++                <y2:name>{{ variant }}</y2:name>
++                <y2:prod_dir>/</y2:prod_dir>
++                <y2:enabled config:type="boolean">true</y2:enabled>
++                <y2:autorefresh config:type="boolean">true</y2:autorefresh>
++                <y2:priority config:type="integer">90</y2:priority>
++            </y2:extra_url>
++            <!-- shared packages of the Slowroll variants (Plasma desktop, themes) -->
++            <y2:extra_url>
++                <y2:baseurl>{{ common_repo_url }}</y2:baseurl>
++                <y2:alias>Slowroll-common</y2:alias>
++                <y2:name>Slowroll common</y2:name>
++                <y2:prod_dir>/</y2:prod_dir>
++                <y2:enabled config:type="boolean">true</y2:enabled>
++                <y2:autorefresh config:type="boolean">true</y2:autorefresh>
++                <y2:priority config:type="integer">90</y2:priority>
++            </y2:extra_url>
++        </xsl:copy>
++    </xsl:template>
++
+     <!-- Modify external_sources_link -->
+     <xsl:template match="y2:external_sources_link">
+         <xsl:copy>

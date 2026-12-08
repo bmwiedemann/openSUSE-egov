@@ -1,0 +1,117 @@
+# Slowroll-SVN: Slovenia.  Schema: see templates/README.md.
+code: svn
+# until the move to the egov subprojects
+project: home:bmwiedemannai:Slowroll-SVN
+
+country:
+  en: Slovenia
+  adjective: Slovenian
+  native: Slovenija
+project_title: Slowroll-SVN — Slovenska izdaja Slowrolla
+
+locale: sl_SI
+lang: sl
+keymap: si
+console_font: lat2-16
+xkb:
+  layout: si
+timezone: Europe/Ljubljana
+flag: si
+
+# language packages; the Firefox add-on package that contains the language
+firefox_translations: other
+
+# one line: what the variant adds (project meta, Agama)
+description: >-
+  Slovenian government desktops and servers: Slovenian defaults, eID (eOI)
+  support, e-government launchers and the proXSign signing component.
+agama:
+  description: >-
+    A variant of openSUSE Slowroll tailored for Slovenian government
+    desktops and servers, with Slovenian defaults, eID (eOI) support,
+    e-government launchers and the proXSign signing component.
+  # in the language of the country
+  translation: >-
+    Različica openSUSE Slowroll, prilagojena slovenskim državnim namizjem
+    in strežnikom: slovenske privzete nastavitve, podpora elektronski
+    osebni izkaznici (eOI), bližnjice do e-uprave in komponenta proXSign.
+  # packages installed with every Agama installation
+  packages: [slovenian-eid, euprava-desktop, proxsign-launcher]
+
+pattern:
+  # short list for comments: what the pattern brings
+  short: Slovenian eID, e-government, proXSign, translations
+  description: |-
+    Pattern for the Slowroll-SVN desktop.  It pulls in the office, browser and
+    e-government software that the variant is built around, together with the
+    Slovenian language packages and the smart card stack.
+  desktop: |-
+    The Slowroll-SVN desktop: Slovenian language support, LibreOffice,
+    Firefox and Thunderbird, eID (eOI) card support, e-government launchers
+    and the proXSign signing component launcher.
+  # country packages, after the language packages
+  recommends:
+    - slovenian-eid
+    - euprava-desktop
+    - proxsign-launcher
+    - python3-pyhanko-eoi-plugin
+
+# installation DVD (installation-images, 000product)
+dvd: true
+# the project meta has the images repository disabled
+images_disabled: true
+boot:
+  comment: gfxboot Slovenian wording where it exists
+  # English grub.cfg strings and their translations, in this order
+  grub:
+    - ["\"Please press 't' to show the boot menu on this console\"", "\"Pritisnite 't' za prikaz zagonskega menija na tej konzoli\""]
+    - ["\"Boot from Hard Disk\"", "\"Zagon s trdega diska\""]
+    - ["'Installation'", "'Namestitev'"]
+    - ["'Upgrade'", "'Nadgradnja'"]
+    - ["'More \\.\\.\\.'", "'Več ...'"]
+    - ["'Rescue System'", "'Sistem za reševanje'"]
+    - ["'Boot Linux System'", "'Zagon sistema Linux'"]
+    - ["'Check Installation Media'", "'Preverjanje namestitvenega medija'"]
+    - ["'Memory Test'", "'Testiranje pomnilnika'"]
+    - ["'Loading kernel \\.\\.\\.'", "'Nalaganje jedra ...'"]
+    - ["'Loading initial ramdisk \\.\\.\\.'", "'Nalaganje začetnega RAM-diska ...'"]
+# packages the DVD needs for the pattern (tools/dvd-closure output)
+dvd_packages:
+  - euprava-desktop
+  - fluent-cursor-theme
+  - fluent-gtk-theme
+  - fluent-icon-theme
+  - fluent-kde
+  - libotr5
+  - libreoffice-l10n-sl
+  - MozillaFirefox-translations-other
+  - MozillaThunderbird
+  - myspell-sl_SI
+  - p11-kit-nss-trust
+  - patterns-slowroll-svn-slowroll_svn
+  - pcsc-ccid
+  - pcsc-tools
+  - perl-Cairo
+  - perl-Cairo-GObject
+  - perl-ExtUtils-Depends
+  - perl-ExtUtils-PkgConfig
+  - perl-Glib
+  - perl-Glib-Object-Introspection
+  - perl-Gtk3
+  - perl-pcsc
+  - proxsign-launcher
+  - python313-asn1crypto
+  - python313-oscrypto
+  - python313-platformdirs
+  - python313-pyHanko
+  - python313-pyhanko-certvalidator
+  - python313-pyhanko-cli
+  - python313-pyhanko-eoi-plugin
+  - python313-python-pkcs11
+  - python313-tzlocal
+  - python313-uritools
+  - sequoia-octopus-librnp
+  - slovenian-eid
+  - slowroll-plasma-desktop
+  - slowroll-svn-build-key
+  - slowroll-svn-defaults

@@ -1,0 +1,51 @@
+#
+# spec file for package slowroll-{{ cc }}-build-key
+#
+# Copyright (c) 2026 Bernhard M. Wiedemann
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
+
+Name:           slowroll-{{ cc }}-build-key
+Version:        1.0
+Release:        0
+Summary:        Public signing key of the {{ variant }} OBS project
+License:        MIT
+Group:          System/Packages
+URL:            https://build.opensuse.org/project/show/{{ project }}
+# osc signkey {{ signkey.project }}
+# {{ signkey.fingerprint }}, expires {{ signkey.expires }}
+Source0:        {{ signkey.file }}
+BuildArch:      noarch
+
+%description
+The public GPG key used by the openSUSE Build Service to sign the
+packages, repositories and installation media of {{ variant }}
+({{ project }}).
+
+The key is installed into %{_prefix}/lib/rpm/gnupg/keys/, where the
+installation media build (installation-images) picks it up, so that the
+installer (linuxrc, YaST) trusts the signature of the {{ variant }} DVD
+repository.
+
+%prep
+
+%build
+
+%install
+install -D -m 0644 %{SOURCE0} \
+  %{buildroot}%{_prefix}/lib/rpm/gnupg/keys/{{ signkey.file }}
+
+%files
+%dir %{_prefix}/lib/rpm
+%dir %{_prefix}/lib/rpm/gnupg
+%dir %{_prefix}/lib/rpm/gnupg/keys
+%{_prefix}/lib/rpm/gnupg/keys/{{ signkey.file }}
+
+%changelog

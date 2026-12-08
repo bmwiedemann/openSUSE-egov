@@ -1,0 +1,97 @@
+#
+# spec file for package slowroll-{{ cc }}-defaults
+#
+# Copyright (c) 2026 Bernhard M. Wiedemann
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
+
+Name:           slowroll-{{ cc }}-defaults
+Version:        0.1.0+git{{ files.date }}.{{ files.revision[:7] }}
+Release:        0
+Summary:        {{ country.adjective }} language, keyboard and timezone defaults for {{ variant }}
+License:        MIT
+Group:          System/Base
+URL:            https://github.com/bmwiedemann/openSUSE-egov
+BuildArch:      noarch
+# %{url}: {{ cc }}/slowroll-{{ cc }}-defaults/ and LICENSE at the commit in _service
+Source0:        %{name}-%{version}.tar
+Source1:        README.SUSE
+Requires:       coreutils
+Requires:       glibc-locale
+Requires:       kbd
+Requires:       sed
+Requires:       systemd
+Requires:       timezone
+# distributor-logo-Slowroll icon for the Plasma launcher
+Recommends:     distribution-logos-openSUSE-icons
+
+%description
+Sets {{ country.adjective }} defaults on a {{ variant }} system:
+
+  * language/locale {{ locale }}.UTF-8
+  * console keymap "{{ keymap }}"
+  * X11/Wayland layout "{{ xkb.layout }}"{% if xkb.variant %} ({{ xkb.variant }}){% endif %}
+  * timezone {{ timezone }}
+  * KDE Plasma: Slowroll logo with the {{ country.adjective }} flag on the application
+    launcher
+
+The settings are applied only on first installation, so local changes
+survive package upgrades.  When the package is part of the live installer
+image, Agama picks the settings up as the installer defaults, because it
+derives its initial localization from the live system.
+
+%package agama
+Summary:        Agama installer product definition for {{ variant }}
+Group:          System/Base
+Requires:       %{name} = %{version}
+Requires:       agama-products-opensuse
+
+%description agama
+Agama product definition for {{ variant }}.  It adds the {{ variant }} OBS
+repository, installs the {{ country.adjective }} packages and offers the slowroll_{{ cc }}
+desktop pattern.  Install this package in the live installer image only;
+it is not needed on installed systems.
+
+%prep
+%autosetup
+
+%build
+
+%install
+install -Dm0755 {{ cc }}/slowroll-{{ cc }}-defaults/set-defaults.sh %{buildroot}%{_libexecdir}/slowroll-{{ cc }}/set-defaults.sh
+install -Dm0644 %{SOURCE1} %{buildroot}%{_docdir}/%{name}/README.SUSE
+install -Dm0644 LICENSE %{buildroot}%{_docdir}/%{name}/LICENSE
+install -Dm0644 {{ cc }}/slowroll-{{ cc }}-defaults/slowroll-{{ cc }}.yaml %{buildroot}%{_datadir}/agama/products.d/slowroll-{{ cc }}.yaml
+install -Dm0644 {{ cc }}/slowroll-{{ cc }}-defaults/slowroll-{{ cc }}-kickoff-icon.js %{buildroot}%{_datadir}/plasma/shells/org.kde.plasma.desktop/contents/updates/slowroll-{{ cc }}-kickoff-icon.js
+
+%post
+if [ "$1" -eq 1 ]; then
+    %{_libexecdir}/slowroll-{{ cc }}/set-defaults.sh || :
+fi
+
+%files
+%dir %{_docdir}/%{name}
+%dir %{_libexecdir}/slowroll-{{ cc }}
+%{_libexecdir}/slowroll-{{ cc }}/set-defaults.sh
+%doc %{_docdir}/%{name}/README.SUSE
+%doc %{_docdir}/%{name}/LICENSE
+%dir %{_datadir}/plasma
+%dir %{_datadir}/plasma/shells
+%dir %{_datadir}/plasma/shells/org.kde.plasma.desktop
+%dir %{_datadir}/plasma/shells/org.kde.plasma.desktop/contents
+%dir %{_datadir}/plasma/shells/org.kde.plasma.desktop/contents/updates
+%{_datadir}/plasma/shells/org.kde.plasma.desktop/contents/updates/slowroll-{{ cc }}-kickoff-icon.js
+
+%files agama
+%dir %{_datadir}/agama
+%dir %{_datadir}/agama/products.d
+%{_datadir}/agama/products.d/slowroll-{{ cc }}.yaml
+
+%changelog
