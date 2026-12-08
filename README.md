@@ -23,9 +23,9 @@ Open Build Service; these packages fetch the files from here with an
 `common/` is shared by all variants; `svn/` is Slovenia, `deu/` Germany
 (the ISO 3166 alpha-3 codes also used in the OBS project names).
 
-The CA certificates in `svn/slovenian-eid` are the public certificates
-published by the Slovenian trust service providers (SI-TRUST, SIGEN-CA,
-SIGOV-CA), included unchanged.
+The CA certificates in `svn/slovenian-eid` (SI-TRUST Root, SIGEN-CA G2,
+SIGOV-CA) are public certificates of the Republic of Slovenia's trust
+service, included unchanged.
 
 ## License
 
