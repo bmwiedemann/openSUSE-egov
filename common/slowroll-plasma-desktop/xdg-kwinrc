@@ -1,0 +1,10 @@
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__Fluent
+ButtonsOnLeft=M
+ButtonsOnRight=IAX
+
+# one virtual desktop: the taskbar has no pager and shows only the
+# current desktop, so windows on a second one would seem to vanish
+[Desktops]
+Number=1

@@ -1,0 +1,14 @@
+# Defaults of the Slowroll Classic desktop.  Read before /etc/xdg through
+# XDG_CONFIG_DIRS (see slowroll-plasma-desktop.sh); per-user settings in
+# ~/.config still take precedence.  The look-and-feel package carries the
+# same values, but its defaults are not always applied, so the main ones
+# are repeated here (like openSUSE's /etc/xdg/kdeglobals does).
+[General]
+ColorScheme=FluentDark
+
+[Icons]
+Theme=Fluent
+
+[KDE]
+LookAndFeelPackage=org.opensuse.slowroll.desktop
+widgetStyle=Breeze
