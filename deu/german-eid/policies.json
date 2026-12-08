@@ -1,0 +1,7 @@
+{
+  "policies": {
+    "SecurityDevices": {
+      "OpenSC": "/usr/lib64/opensc-pkcs11.so"
+    }
+  }
+}

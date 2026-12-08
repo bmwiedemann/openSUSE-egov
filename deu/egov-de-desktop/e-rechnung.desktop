@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=E-Rechnung Bund
+GenericName=E-invoicing
+GenericName[de]=Elektronische Rechnung
+Comment=Electronic invoicing (XRechnung) for the federal administration
+Comment[de]=Informationen zur E-Rechnung (XRechnung) an den Bund
+Exec=egov-de-open https://www.e-rechnung-bund.de/
+Icon=egov-de
+Terminal=false
+Categories=Office;
+Keywords=XRechnung;ZUGFeRD;Rechnung;invoice;
+StartupNotify=false

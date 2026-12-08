@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=BundID
+GenericName=Citizen account
+GenericName[de]=Nutzerkonto
+Comment=Central citizen account of the German federal government
+Comment[de]=Zentrales Bürgerkonto des Bundes
+Exec=egov-de-open https://id.bund.de/
+Icon=egov-de
+Terminal=false
+Categories=Office;
+Keywords=BundID;Nutzerkonto;Ausweis;eID;
+StartupNotify=false
