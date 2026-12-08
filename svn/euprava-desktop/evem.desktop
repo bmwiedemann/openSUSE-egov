@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=eVEM
+Name[sl]=eVEM
+GenericName=Business register portal
+GenericName[sl]=Portal za poslovne subjekte
+Comment=AJPES eVEM portal for businesses
+Comment[sl]=Portal eVEM Agencije Republike Slovenije za javnopravne evidence in storitve
+Exec=euprava-open https://evem.gov.si/
+Icon=euprava
+Terminal=false
+Categories=Office;
+Keywords=business;podjetje;AJPES;eVEM;
+StartupNotify=false

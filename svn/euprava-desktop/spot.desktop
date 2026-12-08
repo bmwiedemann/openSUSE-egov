@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=SPOT
+Name[sl]=SPOT
+GenericName=Business point
+GenericName[sl]=Slovenska poslovna točka
+Comment=One-stop shop for businesses and citizens
+Comment[sl]=Enotna vstopna točka za podjetnike in državljane
+Exec=euprava-open https://spot.gov.si/
+Icon=euprava
+Terminal=false
+Categories=Office;
+Keywords=business;podjetje;SPOT;
+StartupNotify=false

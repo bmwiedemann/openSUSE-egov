@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=zVEM
+Name[sl]=zVEM
+GenericName=Health portal
+GenericName[sl]=Portal za zdravje
+Comment=Slovenian health insurance e-services
+Comment[sl]=Elektronske storitve Zavoda za zdravstveno zavarovanje Slovenije
+Exec=euprava-open https://zvem.ezdrav.si/
+Icon=euprava
+Terminal=false
+Categories=Office;
+Keywords=health;zdravje;ZZZS;zVEM;
+StartupNotify=false
