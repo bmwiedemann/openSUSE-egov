@@ -13,7 +13,7 @@
         "Name": "Slowroll Classic",
         "Name[de]": "Slowroll Klassisch",
         "Name[sl]": "Slowroll klasično",
-        "Website": "https://build.opensuse.org/project/show/home:bmwiedemannai:Slowroll:common"
+        "Website": "https://github.com/bmwiedemann/openSUSE-egov"
     },
     "X-Plasma-APIVersion": "2"
 }
